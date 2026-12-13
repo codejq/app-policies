@@ -8,7 +8,7 @@ https://huggingface.co/datalab-to/indra-ocr. The code that runs them
 The weights are **not** under this repository's own licence. They are under Datalab's
 **AI Pubs Open RAIL-M License (Modified)**, a copy of which is in [`LICENSE`](LICENSE).
 Anyone who uses, copies or redistributes these files, including inside a build of
-Quantum CamScanner, must follow that licence, and in particular:
+Quantum Camera Scanner, must follow that licence, and in particular:
 
 - **Use restrictions (Attachment A of the licence) pass on to every user.** You may not
   use the models, anything derived from them, or their output in breach of the law, to
