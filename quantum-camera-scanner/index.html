@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Camera Scanner: offline document scanner in Arabic and English</title>
+<meta name="description" content="Quantum Camera Scanner is a free document scanner for Android. It finds the page, straightens and cleans it, reads Arabic and English text on the phone and makes PDFs, with no account and no upload.">
+<meta property="og:title" content="Quantum Camera Scanner: offline document scanner">
+<meta property="og:description" content="Scan, clean up and read Arabic and English documents on your phone. No account, no upload.">
+<meta property="og:image" content="https://codejq.github.io/app-policies/quantum-camera-scanner/screenshots/small/en-02-library.jpg">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://codejq.github.io/app-policies/quantum-camera-scanner/">
+<style>
+  :root { --navy: #0B1F3A; --navy2: #16345E; --gold: #C9A227; --gold2: #E3C25A; --ink: #14202e; --muted: #5d6b80; --bg: #f5f7fb; --line: #e1e7f0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; }
+  [dir=rtl] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif; }
+  a { color: var(--navy2); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  nav.bar { position: sticky; top: 0; z-index: 20; background: rgba(11,31,58,.93); backdrop-filter: blur(8px); color: #fff; }
+  nav.bar .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+  nav.bar img { width: 36px; height: 36px; border-radius: 10px; }
+  nav.bar b { font-size: 18px; flex: 1; white-space: nowrap; }
+  nav.bar a { color: #fff; text-decoration: none; opacity: .88; font-size: 15px; }
+  nav.bar a:hover { opacity: 1; }
+  .links { display: flex; gap: 20px; }
+  .lang { font: inherit; font-size: 14px; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .lang:hover { background: rgba(255,255,255,.26); }
+
+  header.hero { background: radial-gradient(circle at 85% 20%, rgba(201,162,39,.28), transparent 45%), linear-gradient(135deg, #07152a, var(--navy) 45%, var(--navy2)); color: #fff; padding: 56px 0 70px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; align-items: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 4px 14px; font-size: 14px; margin-bottom: 16px; }
+  h1 { font-size: 46px; line-height: 1.18; margin: 0 0 16px; }
+  h1 em { font-style: normal; color: var(--gold2); }
+  .lead { font-size: 19px; opacity: .93; margin: 0 0 26px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; background: var(--gold); color: var(--navy); font-weight: 700; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); font-weight: 600; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font-size: 15px; opacity: .92; padding: 0; list-style: none; }
+  .facts li::before { content: "✓"; margin-inline-end: 7px; font-weight: 700; color: var(--gold2); }
+  .hero-phones { display: flex; justify-content: center; gap: 18px; }
+  .hero-phones a { width: 46%; max-width: 230px; }
+  .hero-phones a:nth-child(2) { margin-top: 48px; }
+  .hero-phones img { width: 100%; display: block; border-radius: 26px; border: 7px solid #02070f; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+
+  section { padding: 68px 0; scroll-margin-top: 60px; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 32px; margin: 0 0 10px; line-height: 1.3; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 32px; max-width: 780px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; transition: box-shadow .2s, transform .2s; }
+  .feature:hover { box-shadow: 0 10px 28px rgba(20,32,46,.08); transform: translateY(-2px); }
+  .feature i { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; margin-bottom: 12px; font-style: normal; font-size: 21px; color: #fff; }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; }
+  .phones figure { margin: 0; text-align: center; }
+  .phones img { width: 100%; aspect-ratio: 9 / 20; object-fit: cover; border-radius: 22px; border: 6px solid #1b2430; display: block; background: #fff; }
+  .phones figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  a.zoom { display: block; cursor: zoom-in; position: relative; }
+  a.zoom::after { content: "⤢"; position: absolute; top: 12px; inset-inline-end: 12px; width: 32px; height: 32px; border-radius: 50%; background: rgba(15,27,43,.6); color: #fff;
+                  display: flex; align-items: center; justify-content: center; font-size: 17px; opacity: 0; transition: opacity .2s; }
+  a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .tabs button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; padding-inline-start: 60px; position: relative; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+                      background: var(--gold); color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  code, pre { direction: ltr; unicode-bidi: isolate; background: #eef2f8; border-radius: 6px; }
+  code { padding: 1px 6px; }
+  pre { padding: 14px 16px; overflow-x: auto; text-align: left; font-size: 14px; line-height: 1.5; }
+
+  .dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .dl a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .dl a:hover { border-color: var(--gold); box-shadow: 0 10px 28px rgba(11,31,58,.1); }
+  .dl b { display: block; font-size: 17px; color: var(--navy2); margin-bottom: 4px; }
+  .dl span { color: var(--muted); font-size: 15px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  .license { background: #fff; border: 1px solid var(--line); border-inline-start: 5px solid var(--gold); border-radius: 14px; padding: 20px 24px; }
+  .license ul { margin: 8px 0 0; padding-inline-start: 20px; }
+  .license li { margin: 4px 0; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { margin: 0 0 14px; color: var(--muted); }
+
+  .qb { background: linear-gradient(135deg, #07152a, var(--navy) 55%, var(--navy2)); color: #fff; }
+  .qb .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+  .qb h2 { color: #fff; }
+  .qb .sub { color: #d2dcea; }
+  .qb ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qb li { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+  .qb li small { display: block; font-weight: 400; color: #c9d5e6; font-size: 14px; margin-top: 2px; }
+  .qb .tag { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  footer { background: #050e1c; color: #b8c4d6; padding: 36px 0; font-size: 15px; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(5,10,18,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 56px 64px 20px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 130px); border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; opacity: 0; transition: opacity .2s; }
+  .lb img.ready { opacity: 1; }
+  .lb .cap { color: #e6edf6; margin-top: 14px; font-size: 15px; text-align: center; }
+  .lb .count { color: #93a3b8; font-size: 13px; margin-inline-start: 10px; }
+  .lb button { position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; border-radius: 50%; width: 46px; height: 46px; font-size: 22px; line-height: 1; }
+  .lb button:hover { background: rgba(255,255,255,.25); }
+  .lb .x { top: 12px; inset-inline-end: 14px; }
+  .lb .prev, .lb .next { top: 50%; transform: translateY(-50%); }
+  .lb .prev { left: 12px; } .lb .next { right: 12px; }
+  .lb .open-full { position: absolute; top: 22px; inset-inline-start: 18px; color: #b8c4d6; font-size: 14px; }
+  body.locked { overflow: hidden; }
+
+  @media (max-width: 860px) { .hero-grid, .qb .wrap { grid-template-columns: 1fr; } .qb ul { grid-template-columns: 1fr; } h1 { font-size: 34px; } .links { display: none; }
+                              .lb { padding: 56px 8px 16px; } .lb .prev, .lb .next { top: auto; bottom: 14px; transform: none; } }
+</style>
+</head>
+<body>
+<nav class="bar">
+  <div class="wrap">
+    <img src="icon.svg" alt="">
+    <b data-t="brand">Quantum Camera Scanner</b>
+    <div class="links">
+      <a href="#features" data-t="nav_features">Features</a>
+      <a href="#screens" data-t="nav_screens">Screens</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#license" data-t="nav_license">Licence</a>
+      <a href="#faq" data-t="nav_faq">FAQ</a>
+    </div>
+    <button class="lang" id="lang" lang="ar">العربية</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill" data-t="pill">Android · Arabic and English · Free</span>
+      <h1 data-t="h1">Scan any paper. <em>Read it on your phone.</em></h1>
+      <p class="lead" data-t="lead">Quantum Camera Scanner finds the page, straightens it and cleans it up, then reads the Arabic and English text on the phone so you can search, copy and share it as a PDF. No account, no upload.</p>
+      <div class="btns">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.quantumbilling.camerascanner" data-t="btn_dl">Get it on Google Play</a>
+        <a class="btn ghost" href="#screens" data-t="btn_see">See the screens</a>
+      </div>
+      <ul class="facts">
+        <li data-t="fact1">Works with no internet</li>
+        <li data-t="fact2">Text read on the phone</li>
+        <li data-t="fact3">Free, no ads</li>
+      </ul>
+    </div>
+    <div class="hero-phones" id="hero-shots"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-t="feat_h">A full scanner that stays on your phone</h2>
+    <p class="sub" data-t="feat_sub">Scanning, cleaning up, reading text, search and export all run on the phone. Your documents leave it only when you share or export them.</p>
+    <div class="features" id="features-list"></div>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2 data-t="screens_h">See it in English and Arabic</h2>
+    <p class="sub" data-t="screens_sub">Taken from the app itself, with sample documents. Every screen also works right to left. Click a picture to enlarge it.</p>
+    <div class="tabs" data-for="phones"><button data-l="en">English</button><button data-l="ar">العربية</button></div>
+    <div class="phones" id="phones"></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 data-t="how_h">From paper to PDF in four steps</h2>
+    <ol class="steps">
+      <li data-t="how_1"><b>Scan.</b> Point the camera at the page. The outline turns green when the page is steady and the photo is taken for you.</li>
+      <li data-t="how_2"><b>Crop and clean.</b> The corners are found for you; drag them if needed and pick a filter such as Magic Color or black and white.</li>
+      <li data-t="how_3"><b>Read the text.</b> Arabic and English text is read in the background, so search finds the words inside your scans.</li>
+      <li data-t="how_4"><b>Share.</b> Export a searchable PDF, images, text or a ZIP, print it, or save it to your files.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <h2 data-t="dl_h">Download</h2>
+    <p class="sub" data-t="dl_sub">For phones and tablets running Android 8 or newer. The app is free, with no ads and no account.</p>
+    <div class="dl">
+      <a href="https://play.google.com/store/apps/details?id=com.quantumbilling.camerascanner"><b data-t="dl_play">Google Play</b><span data-t="dl_play_d">Install it from Google Play and get updates by themselves.</span></a>
+      <a href="#faq"><b data-t="dl_ios">iPhone and computers</b><span data-t="dl_ios_d">Versions for iPhone, Windows, macOS and Linux are being prepared.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="license">
+  <div class="wrap">
+    <h2 data-t="lic_h">An OCR model licence to know about</h2>
+    <p class="sub" data-t="lic_sub">Text recognition uses the Indra OCR models by Datalab, which come with their own licence.</p>
+    <div class="license">
+      <p data-t="lic_p" style="margin:0">The Indra OCR model weights are under Datalab's <b>AI Pubs Open RAIL-M License (Modified)</b>. The Arabic recognizer in this app is fine-tuned by Quantum Billing from Datalab's model and is under the same licence.</p>
+      <ul>
+        <li data-t="lic_1">Free for personal use, research, and companies with no more than USD 20 million in yearly revenue and no more than USD 20 million raised.</li>
+        <li data-t="lic_2">Not allowed for a company whose product or service competes with Datalab's.</li>
+        <li data-t="lic_3">Larger or competing users need a commercial licence from <a href="https://www.datalab.to/pricing">Datalab</a>.</li>
+        <li data-t="lic_4">The licence's use restrictions apply to everyone who uses the app or the models, and travel with every copy.</li>
+      </ul>
+      <p class="note" data-t="lic_note">Read the full text of <a href="OCR-MODELS-LICENSE.txt">the licence</a> and the details in <a href="OCR-MODELS-NOTICE.md">the notice</a>. The app shows the licence in Settings, under Licenses. This is a summary, not legal advice.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <h2 data-t="faq_h">Questions and answers</h2>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<section id="quantum-billing" class="qb">
+  <div class="wrap">
+    <div>
+      <span class="tag" data-t="qb_tag">From the same team</span>
+      <h2 data-t="qb_h">Need invoicing and accounting too? Try Quantum Billing</h2>
+      <p class="sub" data-t="qb_sub">Quantum Camera Scanner is made by Quantum Billing, the team behind a complete billing, accounting and ZATCA e-invoicing system for Saudi businesses.</p>
+      <div class="btns">
+        <a class="btn" data-href="qb" href="https://www.quantum-billing.com/en" data-t="qb_btn">Visit Quantum Billing</a>
+      </div>
+    </div>
+    <ul>
+      <li data-t="qb_1">E-invoicing<small>ZATCA Phase 1 and 2</small></li>
+      <li data-t="qb_2">Accounting<small>Accounts, journals and statements</small></li>
+      <li data-t="qb_3">Branches and users<small>Each with their own rights</small></li>
+      <li data-t="qb_4">Arabic and English<small>Screens and printouts</small></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span data-t="foot1">Quantum Camera Scanner, by Quantum Billing, LLC.</span></div>
+    <div><a href="privacy.html" data-t="foot_privacy">Privacy policy</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <a class="open-full" id="lb-full" target="_blank" rel="noopener" data-t="lb_full">Open full size</a>
+  <button class="x" id="lb-x" aria-label="Close">✕</button>
+  <button class="prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <div class="cap"><span id="lb-cap"></span><span class="count" id="lb-count"></span></div>
+  <button class="next" id="lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+// Every text on the page in English and Arabic: key -> [English, Arabic].
+const T = {
+  brand: ['Quantum Camera Scanner', 'كوانتم كاميرا سكانر'],
+  nav_features: ['Features', 'المزايا'], nav_screens: ['Screens', 'الشاشات'], nav_download: ['Download', 'التنزيل'],
+  nav_license: ['Licence', 'الترخيص'], nav_faq: ['FAQ', 'أسئلة شائعة'],
+  pill: ['Android · Arabic and English · Free', 'أندرويد · عربي وإنجليزي · مجاني'],
+  h1: ['Scan any paper. <em>Read it on your phone.</em>', 'امسح أي ورقة. <em>واقرأها على هاتفك.</em>'],
+  lead: ['Quantum Camera Scanner finds the page, straightens it and cleans it up, then reads the Arabic and English text on the phone so you can search, copy and share it as a PDF. No account, no upload.',
+         'يجد كوانتم كاميرا سكانر حواف الصفحة ويقوّمها وينظّفها، ثم يقرأ النص العربي والإنجليزي على الهاتف نفسه لتبحث فيه وتنسخه وتشاركه ملف PDF. بلا حساب وبلا رفع للملفات.'],
+  btn_dl: ['Get it on Google Play', 'احصل عليه من Google Play'], btn_see: ['See the screens', 'شاهد الشاشات'],
+  fact1: ['Works with no internet', 'يعمل بدون إنترنت'], fact2: ['Text read on the phone', 'قراءة النص على الهاتف'], fact3: ['Free, no ads', 'مجاني وبلا إعلانات'],
+  feat_h: ['A full scanner that stays on your phone', 'ماسح ضوئي متكامل يبقى على هاتفك'],
+  feat_sub: ['Scanning, cleaning up, reading text, search and export all run on the phone. Your documents leave it only when you share or export them.',
+             'المسح والتنظيف وقراءة النص والبحث والتصدير كلها تعمل على الهاتف. لا تغادره مستنداتك إلا عندما تشاركها أو تصدّرها أنت.'],
+  screens_h: ['See it in English and Arabic', 'شاهده بالعربية والإنجليزية'],
+  screens_sub: ['Taken from the app itself, with sample documents. Every screen also works right to left. Click a picture to enlarge it.',
+                'لقطات من التطبيق نفسه بمستندات تجريبية. كل الشاشات تعمل من اليمين إلى اليسار. اضغط على أي صورة لتكبيرها.'],
+  how_h: ['From paper to PDF in four steps', 'من الورقة إلى PDF في أربع خطوات'],
+  how_1: ['<b>Scan.</b> Point the camera at the page. The outline turns green when the page is steady and the photo is taken for you.',
+          '<b>امسح.</b> وجّه الكاميرا نحو الصفحة. يتحول الإطار إلى الأخضر عندما تثبت الصفحة وتُلتقط الصورة تلقائياً.'],
+  how_2: ['<b>Crop and clean.</b> The corners are found for you; drag them if needed and pick a filter such as Magic Color or black and white.',
+          '<b>قصّ ونظّف.</b> تُكتشف الزوايا تلقائياً، ويمكنك سحبها عند الحاجة واختيار مرشّح مثل الألوان السحرية أو الأبيض والأسود.'],
+  how_3: ['<b>Read the text.</b> Arabic and English text is read in the background, so search finds the words inside your scans.',
+          '<b>اقرأ النص.</b> يُقرأ النص العربي والإنجليزي في الخلفية، فيجد البحث الكلمات داخل مستنداتك.'],
+  how_4: ['<b>Share.</b> Export a searchable PDF, images, text or a ZIP, print it, or save it to your files.',
+          '<b>شارك.</b> صدّر ملف PDF قابلاً للبحث أو صوراً أو نصاً أو ملف ZIP، أو اطبعه، أو احفظه في ملفاتك.'],
+  dl_h: ['Download', 'التنزيل'],
+  dl_sub: ['For phones and tablets running Android 8 or newer. The app is free, with no ads and no account.',
+           'للهواتف والأجهزة اللوحية بنظام أندرويد 8 أو أحدث. التطبيق مجاني، بلا إعلانات وبلا حساب.'],
+  dl_play: ['Google Play', 'Google Play'],
+  dl_play_d: ['Install it from Google Play and get updates by themselves.', 'ثبّته من Google Play لتصلك التحديثات تلقائياً.'],
+  dl_ios: ['iPhone and computers', 'الآيفون والحاسوب'],
+  dl_ios_d: ['Versions for iPhone, Windows, macOS and Linux are being prepared.', 'نسخ الآيفون وويندوز وماك ولينكس قيد التجهيز.'],
+  lic_h: ['An OCR model licence to know about', 'ترخيص خاص لنماذج قراءة النص'],
+  lic_sub: ['Text recognition uses the Indra OCR models by Datalab, which come with their own licence.',
+            'تعتمد قراءة النص على نماذج Indra OCR من شركة Datalab، ولها ترخيصها الخاص.'],
+  lic_p: ["The Indra OCR model weights are under Datalab's <b>AI Pubs Open RAIL-M License (Modified)</b>. The Arabic recognizer in this app is fine-tuned by Quantum Billing from Datalab's model and is under the same licence.",
+          'أوزان نماذج Indra OCR مرخّصة من Datalab بترخيص <b>AI Pubs Open RAIL-M (المعدّل)</b>. ونموذج قراءة العربية في هذا التطبيق دَرَّبته Quantum Billing انطلاقاً من نموذج Datalab، ويخضع للترخيص نفسه.'],
+  lic_1: ['Free for personal use, research, and companies with no more than USD 20 million in yearly revenue and no more than USD 20 million raised.',
+          'مجاني للاستخدام الشخصي والبحثي، وللشركات التي لا تتجاوز إيراداتها السنوية 20 مليون دولار ولا يتجاوز تمويلها 20 مليون دولار.'],
+  lic_2: ["Not allowed for a company whose product or service competes with Datalab's.", 'غير مسموح للشركات التي تقدم منتجاً أو خدمة منافسة لمنتجات Datalab.'],
+  lic_3: ['Larger or competing users need a commercial licence from <a href="https://www.datalab.to/pricing">Datalab</a>.',
+          'تحتاج الشركات الأكبر أو المنافسة إلى ترخيص تجاري من <a href="https://www.datalab.to/pricing">Datalab</a>.'],
+  lic_4: ["The licence's use restrictions apply to everyone who uses the app or the models, and travel with every copy.",
+          'تسري قيود الاستخدام في الترخيص على كل من يستخدم التطبيق أو النماذج، وتنتقل مع كل نسخة منها.'],
+  lic_note: ['Read the full text of <a href="OCR-MODELS-LICENSE.txt">the licence</a> and the details in <a href="OCR-MODELS-NOTICE.md">the notice</a>. The app shows the licence in Settings, under Licenses. This is a summary, not legal advice.',
+             'النص الكامل في <a href="OCR-MODELS-LICENSE.txt">الترخيص</a> والتفاصيل في <a href="OCR-MODELS-NOTICE.md">الإشعار</a>. ويعرض التطبيق الترخيص في الإعدادات تحت «التراخيص». هذا ملخص وليس استشارة قانونية.'],
+  faq_h: ['Questions and answers', 'أسئلة وأجوبة'],
+  qb_tag: ['From the same team', 'من نفس الفريق'],
+  qb_h: ['Need invoicing and accounting too? Try Quantum Billing', 'تحتاج الفوترة والمحاسبة أيضاً؟ جرّب كوانتم بيلنج'],
+  qb_sub: ['Quantum Camera Scanner is made by Quantum Billing, the team behind a complete billing, accounting and ZATCA e-invoicing system for Saudi businesses.',
+           'كوانتم كاميرا سكانر من صنع فريق كوانتم بيلنج، صاحب نظام متكامل للفوترة والمحاسبة والفوترة الإلكترونية (زاتكا) للشركات في السعودية.'],
+  qb_btn: ['Visit Quantum Billing', 'زيارة كوانتم بيلنج'],
+  qb_1: ['E-invoicing<small>ZATCA Phase 1 and 2</small>', 'الفوترة الإلكترونية<small>زاتكا: المرحلة الأولى والثانية</small>'],
+  qb_2: ['Accounting<small>Accounts, journals and statements</small>', 'المحاسبة<small>الحسابات والقيود والقوائم</small>'],
+  qb_3: ['Branches and users<small>Each with their own rights</small>', 'الفروع والمستخدمون<small>لكل منهم صلاحياته</small>'],
+  qb_4: ['Arabic and English<small>Screens and printouts</small>', 'عربي وإنجليزي<small>الشاشات والمطبوعات</small>'],
+  foot1: ['Quantum Camera Scanner, by Quantum Billing, LLC.', 'كوانتم كاميرا سكانر (Quantum Camera Scanner)، من شركة Quantum Billing, LLC.'],
+  foot_privacy: ['Privacy policy', 'سياسة الخصوصية'],
+  lb_full: ['Open full size', 'فتح بالحجم الكامل'],
+};
+// [colour, icon, English title, English text, Arabic title, Arabic text]
+const FEATURES = [
+  ['#0B1F3A', '◳', 'Live page detection', 'The outline follows the page in the camera and the photo is taken by itself once the page is steady. Batch mode scans many pages in a row.',
+   'اكتشاف الصفحة مباشرة', 'يتبع الإطار الصفحة في الكاميرا وتُلتقط الصورة تلقائياً عندما تثبت. ووضع الدفعة يمسح صفحات كثيرة متتالية.'],
+  ['#16345E', '⤡', 'Crop and straighten', 'Corners found for you, perspective corrected and the page size worked out, even when the photo was taken at an angle.',
+   'القص والتقويم', 'تُكتشف الزوايا تلقائياً ويُصحَّح المنظور ويُحسب مقاس الصفحة، حتى لو التُقطت الصورة بزاوية مائلة.'],
+  ['#B08A1E', '✦', 'Ten filters', 'Magic Color, black and white, soft black and white, remove shadows, grayscale, ink saver, photo and more, with brightness and contrast.',
+   'عشرة مرشّحات', 'الألوان السحرية، والأبيض والأسود، والأبيض والأسود الناعم، وإزالة الظلال، والرمادي، وتوفير الحبر، والصورة وغيرها، مع السطوع والتباين.'],
+  ['#1B6E5A', 'ع', 'Arabic and English OCR', 'Text is read on the phone with the Indra OCR models and an Arabic recognizer trained for documents. Copy it, search it, export it.',
+   'قراءة النص العربي والإنجليزي', 'يُقرأ النص على الهاتف بنماذج Indra OCR ونموذج عربي مدرَّب على المستندات. انسخه وابحث فيه وصدّره.'],
+  ['#5E35B1', '⌕', 'Search everything', 'Search finds words in titles and inside your scans, across every folder, with Arabic spelling variants matched.',
+   'ابحث في كل شيء', 'يجد البحث الكلمات في العناوين وداخل المستندات الممسوحة في كل المجلدات، مع مطابقة اختلافات الكتابة العربية.'],
+  ['#C62828', 'PDF', 'Searchable PDF', 'PDFs in A4, Letter or Legal with an invisible text layer, plus JPEG, PNG, long image, TXT and ZIP. Print or share in one tap.',
+   'ملف PDF قابل للبحث', 'ملفات PDF بمقاس A4 أو Letter أو Legal مع طبقة نص مخفية، إضافة إلى JPEG وPNG والصورة الطويلة وTXT وZIP. اطبع أو شارك بضغطة.'],
+  ['#00838F', '✎', 'Markup and signatures', 'Pen, highlighter, text, stamps and saved signatures. Redaction removes the pixels and the hidden text under them.',
+   'التعليقات والتوقيعات', 'قلم وقلم تمييز ونص وأختام وتوقيعات محفوظة. والتعتيم يزيل البكسلات والنص المخفي تحتها.'],
+  ['#37474F', '🔒', 'Private by design', 'No account and no upload. Lock the app with a PIN or your fingerprint, and keep a backup in one file you control.',
+   'الخصوصية أولاً', 'بلا حساب وبلا رفع. اقفل التطبيق برمز سري أو ببصمتك، واحتفظ بنسخة احتياطية في ملف واحد تملكه.'],
+  ['#6D4C41', '▤', 'Folders and bin', 'Folders, favorites, sort, merge and split documents. Deleted documents wait 30 days in the bin.',
+   'المجلدات وسلة المحذوفات', 'مجلدات ومفضلة وترتيب ودمج وتقسيم للمستندات. وتبقى المستندات المحذوفة 30 يوماً في السلة.'],
+  ['#0B1F3A', 'ق', 'Arabic first', 'Full right-to-left screens, Arabic-Indic or Western digits, and the Hijri (Umm al-Qura) calendar as an option.',
+   'العربية أولاً', 'شاشات كاملة من اليمين إلى اليسار، وأرقام عربية أو غربية، والتقويم الهجري (أم القرى) اختيارياً.'],
+];
+const FAQ = [
+  ['Does it need the internet?', 'No. Scanning, cleaning up, reading text, search and export all work in airplane mode. The app has no account and does not upload anything.',
+   'هل يحتاج إلى إنترنت؟', 'لا. المسح والتنظيف وقراءة النص والبحث والتصدير كلها تعمل في وضع الطيران. لا يحتاج التطبيق إلى حساب ولا يرفع أي شيء.'],
+  ['Where are my documents kept?', "In the app's own storage on your phone. They leave the phone only when you share, export, print or back them up. Uninstalling the app deletes them, so keep a backup first.",
+   'أين تُحفظ مستنداتي؟', 'في مساحة التطبيق الخاصة على هاتفك. لا تغادر الهاتف إلا عندما تشاركها أو تصدّرها أو تطبعها أو تنسخها احتياطياً. وحذف التطبيق يحذفها، لذا خذ نسخة احتياطية قبل ذلك.'],
+  ['How well does it read Arabic?', 'The Arabic recognizer is fine-tuned on Arabic documents, and the app applies Arabic rules for digits, dates and punctuation. Clear, flat, well-lit pages read best.',
+   'ما مدى دقة قراءة العربية؟', 'نموذج قراءة العربية مدرَّب على مستندات عربية، ويطبّق التطبيق قواعد العربية في الأرقام والتواريخ وعلامات الترقيم. تُقرأ الصفحات الواضحة المستوية جيدة الإضاءة بأفضل دقة.'],
+  ['Is it really free?', "Yes. The app is free, with no ads and no in-app purchases. The OCR models are free for personal use, research and companies under Datalab's USD 20 million limit; see the licence section above.",
+   'هل هو مجاني فعلاً؟', 'نعم. التطبيق مجاني، بلا إعلانات وبلا مشتريات داخل التطبيق. ونماذج قراءة النص مجانية للاستخدام الشخصي والبحثي وللشركات دون حد 20 مليون دولار الذي وضعته Datalab؛ راجع قسم الترخيص أعلاه.'],
+  ['How do I move my documents to a new phone?', 'In Settings, make a backup. Copy the file to the new phone and restore it there.',
+   'كيف أنقل مستنداتي إلى هاتف جديد؟', 'خذ نسخة احتياطية من الإعدادات، وانقل الملف إلى الهاتف الجديد، ثم استرجعه هناك.'],
+  ['Is there an iPhone version?', 'Not yet. An iPhone version and versions for Windows, macOS and Linux are being prepared.',
+   'هل توجد نسخة للآيفون؟', 'ليس بعد. نسخة الآيفون ونسخ ويندوز وماك ولينكس قيد التجهيز.'],
+];
+// [file, English caption, Arabic caption]
+const SHOTS = [
+  ['01-welcome', 'Welcome', 'الترحيب'], ['02-library', 'Your documents', 'مستنداتك'], ['03-document', 'Pages of a document', 'صفحات المستند'],
+  ['04-crop', 'Crop with the corners found', 'القص بعد اكتشاف الزوايا'], ['05-filters', 'Filters', 'المرشّحات'],
+  ['06-text', 'Text read on the phone', 'النص المقروء على الهاتف'], ['07-export', 'Export and share', 'التصدير والمشاركة'], ['08-settings', 'Settings', 'الإعدادات'],
+];
+
+const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); Object.assign(e, attrs); e.append(...kids); return e; };
+// A small JPG on the page; the full PNG opens in the viewer.
+const shot = (f, c) => el('figure', {},
+  el('a', { href: 'screenshots/' + f + '.png', className: 'zoom', title: c }, el('img', { src: 'screenshots/small/' + f + '.jpg', alt: c, loading: 'lazy' })),
+  el('figcaption', { dir: 'auto' }, c));
+
+let lang = 'en';
+function setTab(l) {
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.getElementById('phones').replaceChildren(...SHOTS.map(([f, en, ar]) => shot(l + '-' + f, l === 'ar' ? ar : en)));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.l); });
+
+function setLang(l, remember) {
+  lang = l; const ar = l === 'ar', i = ar ? 1 : 0;
+  document.documentElement.lang = l; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v[i]; });
+  document.querySelectorAll('[data-href=qb]').forEach(a => { a.href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en'; });
+  const btn = document.getElementById('lang');
+  btn.textContent = ar ? 'English' : 'العربية'; btn.lang = ar ? 'en' : 'ar';
+  document.title = ar ? 'كوانتم كاميرا سكانر: ماسح مستندات بدون إنترنت بالعربية والإنجليزية' : 'Quantum Camera Scanner: offline document scanner in Arabic and English';
+  document.getElementById('features-list').replaceChildren(...FEATURES.map(f =>
+    el('div', { className: 'feature' }, el('i', { style: 'background:' + f[0], textContent: f[1] }), el('h3', { textContent: f[ar ? 4 : 2] }), el('p', { textContent: f[ar ? 5 : 3] }))));
+  document.getElementById('faq-list').replaceChildren(...FAQ.map(q =>
+    el('details', {}, el('summary', { textContent: q[ar ? 2 : 0] }), el('p', { textContent: q[ar ? 3 : 1] }))));
+  document.getElementById('hero-shots').replaceChildren(...['02-library', '06-text'].map(f => {
+    const c = SHOTS.find(s => s[0] === f)[ar ? 2 : 1];
+    return el('a', { href: `screenshots/${l}-${f}.png`, className: 'zoom', title: c }, el('img', { src: `screenshots/small/${l}-${f}.jpg`, alt: c }));
+  }));
+  setTab(l);
+  if (remember) { try { localStorage.setItem('qcs_lang', l); } catch (e) {} history.replaceState(null, '', '?lang=' + l + location.hash); }
+}
+document.getElementById('lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar', true));
+
+// Image viewer: every zoomable picture on the page, in order; arrows and Escape work.
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let items = [], at = 0;
+function view(n) {
+  at = (n + items.length) % items.length; const a = items[at];
+  lbImg.classList.remove('ready'); lbImg.src = a.href; lbImg.alt = a.title;
+  document.getElementById('lb-cap').textContent = a.title;
+  document.getElementById('lb-count').textContent = (at + 1) + ' / ' + items.length;
+  document.getElementById('lb-full').href = a.href;
+}
+lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.zoom'); if (!a) return;
+  e.preventDefault(); items = [...document.querySelectorAll('a.zoom')]; view(items.indexOf(a));
+  lb.classList.add('open'); document.body.classList.add('locked');
+});
+const close = () => { lb.classList.remove('open'); document.body.classList.remove('locked'); };
+document.getElementById('lb-x').addEventListener('click', close);
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+document.getElementById('lb-prev').addEventListener('click', () => view(at - 1));
+document.getElementById('lb-next').addEventListener('click', () => view(at + 1));
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') close();
+  else if (e.key === 'ArrowLeft') view(at + (document.dir === 'rtl' ? 1 : -1));
+  else if (e.key === 'ArrowRight') view(at + (document.dir === 'rtl' ? -1 : 1));
+});
+
+let start = 'en';
+try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('qcs_lang') || (navigator.language || '').slice(0, 2); } catch (e) {}
+setLang(start === 'ar' ? 'ar' : 'en', false);
+</script>
+</body>
+</html>
