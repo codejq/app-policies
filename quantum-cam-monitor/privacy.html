@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Cam Monitor – Privacy Policy</title>
+<link rel="icon" href="favicon.png">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.6; color: #1b2a3a; }
+  header { background: linear-gradient(135deg, #1A237E, #283593, #00838F); color: #fff; padding: 24px; border-radius: 16px; margin-bottom: 24px; }
+  header h1 { margin: 0 0 4px; }
+  h2 { color: #283593; margin-top: 32px; }
+  .appid { background: #E8EAF6; padding: 12px 16px; border-radius: 10px; }
+  [dir=rtl] { text-align: right; }
+  footer { margin-top: 40px; font-size: 14px; color: #5b6b7b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quantum Cam Monitor – Privacy Policy</h1>
+  <div>Last updated: 19 December 2026</div>
+</header>
+
+<p class="appid">This policy covers the app <strong>Quantum Cam Monitor</strong> (Arabic title <strong>كوانتم لمراقبة الكاميرات</strong>) for Android, Windows, Linux, macOS and iOS,
+Android package <code>com.quantumbilling.cammonitor</code>, published on Google Play by the developer <strong>quantum-billing.com</strong>
+(<strong>Quantum Billing, LLC</strong>). On Google Play the app is listed as <strong>Quantum Cam Monitor</strong>
+(Arabic listing: <strong>كوانتم لمراقبة الكاميرات</strong>).</p>
+
+<h2>Summary</h2>
+<p>Quantum Cam Monitor watches IP cameras that you add, for a purpose you pick, and tells you when something needs your attention. It has no accounts, no advertising, no analytics and no tracking. We, the developer, do not run any server for the app and do not collect, receive, store or sell your pictures, sound, settings or any other data. Pictures leave your device only to the AI provider you choose yourself, with your own API key.</p>
+
+<h2>Data stored on your device</h2>
+<ul>
+  <li><strong>Settings:</strong> your cameras (name, address, port, user name, brand and options), monitors, AI providers, email settings and report settings.</li>
+  <li><strong>Secrets:</strong> camera passwords, AI provider API keys and your email password, kept in the system's secure storage (Android Keystore, iOS and macOS Keychain, Windows Credential Manager or the Linux secret service), never in the settings file.</li>
+  <li><strong>Events:</strong> alerts and checks with their time, the AI's answer, and the pictures that led to them (kept 14 days by default; you can change this).</li>
+  <li><strong>Sound:</strong> short speech segments from the cameras' audio, transcribed on the device. The audio is deleted once transcribed unless you choose to keep it; the text is kept with the events.</li>
+  <li><strong>Usage counters:</strong> the number of AI calls and tokens per day, to show you the day's usage and estimated cost.</li>
+</ul>
+<p>This data stays on your device until you delete it, clear the app's data or uninstall the app.</p>
+
+<h2>When data leaves your device</h2>
+<ul>
+  <li><strong>Pictures to the AI provider you chose:</strong> when local checks (motion, a person and object detector, your rules and schedule) find something, the app sends a few still pictures from your cameras and the monitor's instructions to the AI provider you configured (for example OpenAI, Anthropic, Google, DeepSeek, xAI, Alibaba Qwen, MiniMax, Mistral, Groq, OpenRouter, Together, Moonshot Kimi or Zhipu GLM), over an encrypted connection, using your API key. The provider returns a short text answer. That provider's own terms and privacy policy apply to what you send it. If you use a local server such as Ollama or LM Studio, the pictures stay on your network.</li>
+  <li><strong>Email you set up:</strong> alert emails and the daily report (text and the alert pictures) are sent from the email account you configured, to the addresses you entered.</li>
+  <li><strong>Your cameras:</strong> the app connects to the cameras you added, on your network or at the addresses you entered.</li>
+  <li><strong>Model downloads:</strong> the object detector, voice detector and speech recognition models are downloaded from Hugging Face. These downloads carry none of your data.</li>
+</ul>
+<p>Sound is never sent to any AI provider or to us.</p>
+
+<h2>Permissions (Android)</h2>
+<ul>
+  <li><strong>Internet and network state:</strong> to reach your cameras, the AI provider you chose, your email server and the model downloads.</li>
+  <li><strong>Foreground service (connected device):</strong> keeps monitoring your network cameras while the app is in the background, with a visible notification that says monitoring is on.</li>
+  <li><strong>Notifications:</strong> to show alerts and the monitoring notification.</li>
+  <li><strong>Wake lock and battery optimisation:</strong> so monitoring is not stopped while the screen is off.</li>
+</ul>
+<p>The app does not use the phone's own camera, microphone or location.</p>
+
+<h2>Monitoring other people</h2>
+<p>Monitoring people needs their knowledge and, in many places, their consent. Before monitoring starts, the app asks you to confirm that you have the right to monitor the places you add and that the people there know about it. You are responsible for using the app lawfully. The smoke, fire and water watch is a helper, not a certified alarm.</p>
+
+<h2>Children</h2>
+<p>The app is meant to be used by adults. It is not directed at children.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we will update this page and the date at the top.</p>
+
+<h2>Contact</h2>
+<p>Quantum Billing, LLC – <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a><br>
+Website: <a href="https://codejq.github.io/app-policies/quantum-cam-monitor/">codejq.github.io/app-policies/quantum-cam-monitor</a></p>
+
+<hr>
+<section dir="rtl" lang="ar">
+  <h2>سياسة الخصوصية (ملخص)</h2>
+  <p>تطبيق <strong>كوانتم لمراقبة الكاميرات</strong> (<code>com.quantumbilling.cammonitor</code>) من المطوّر quantum-billing.com (شركة Quantum Billing, LLC) يراقب كاميرات IP التي تضيفها لغرض تختاره.
+  لا يوجد فيه حسابات أو إعلانات أو تتبّع، ولا نشغّل أي خادم للتطبيق، ولا نجمع صورك أو صوتك أو إعداداتك ولا نستلمها ولا نبيعها.
+  تُحفظ الإعدادات والأحداث والصور على جهازك، وكلمات مرور الكاميرات ومفاتيح الذكاء الاصطناعي وكلمة مرور البريد في التخزين الآمن للنظام.
+  عندما يجد الفحص على الجهاز شيئاً، يرسل التطبيق صوراً ثابتة قليلة إلى مزود الذكاء الاصطناعي الذي اخترته أنت وبمفتاحك، وتنطبق سياسة ذلك المزود على ما يُرسل إليه،
+  وتُرسل رسائل التنبيه والتقرير اليومي من حساب البريد الذي ضبطته. يُحوَّل الكلام إلى نص على الجهاز ولا يُرسل الصوت أبداً.
+  تُنزَّل نماذج الكشف والتعرف على الكلام من Hugging Face دون إرسال أي من بياناتك. مراقبة الأشخاص تتطلب علمهم، وفي أماكن كثيرة موافقتهم.
+  للتواصل: <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></p>
+</section>
+
+<footer>© 2026 Quantum Billing, LLC</footer>
+</body>
+</html>

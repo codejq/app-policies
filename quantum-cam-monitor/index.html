@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Cam Monitor: AI monitoring for your IP cameras, in Arabic and English</title>
+<meta name="description" content="Quantum Cam Monitor watches your IP cameras for a purpose you pick, such as a student studying, kitchen hygiene or a shop counter, runs cheap checks on the device and asks the AI provider you choose only when something happened. Alerts, email reports, on-device speech transcription. Arabic and English.">
+<meta property="og:title" content="Quantum Cam Monitor: AI monitoring for your IP cameras">
+<meta property="og:description" content="20 ready purposes, on-device checks, the AI provider you choose, alerts and daily email reports. Arabic and English.">
+<meta property="og:image" content="https://codejq.github.io/app-policies/quantum-cam-monitor/icon.png">
+<meta name="theme-color" content="#1A237E">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --blue: #283593; --blue2: #00ACC1; --deep: #1A237E; --ink: #14202e; --muted: #5d6b80; --bg: #f4f7fb; --line: #e1e7f0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; }
+  [dir=rtl] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar: stays on top while scrolling */
+  nav.bar { position: sticky; top: 0; z-index: 20; background: rgba(26,35,126,.94); backdrop-filter: blur(8px); color: #fff; }
+  nav.bar .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+  nav.bar img { width: 36px; height: 36px; border-radius: 10px; }
+  nav.bar b { font-size: 18px; flex: 1; white-space: nowrap; }
+  nav.bar a { color: #fff; text-decoration: none; opacity: .88; font-size: 15px; }
+  nav.bar a:hover { opacity: 1; }
+  .links { display: flex; gap: 20px; }
+  .lang { font: inherit; font-size: 14px; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .lang:hover { background: rgba(255,255,255,.26); }
+
+  header.hero { background: linear-gradient(135deg, var(--deep), var(--blue) 45%, var(--blue2)); color: #fff; padding: 56px 0 78px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 4px 14px; font-size: 14px; margin-bottom: 16px; }
+  h1 { font-size: 46px; line-height: 1.18; margin: 0 0 16px; }
+  .lead { font-size: 19px; opacity: .93; margin: 0 0 26px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; background: #fff; color: var(--blue); font-weight: 600; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn.solid { background: var(--blue); color: #fff; }
+  .btn.line { background: #fff; color: var(--blue); border: 1px solid var(--line); }
+  .hero-shot { border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35); width: 100%; display: block; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font-size: 15px; opacity: .92; padding: 0; list-style: none; }
+  .facts li::before { content: "✓"; margin-inline-end: 7px; font-weight: 700; }
+
+  section { padding: 68px 0; scroll-margin-top: 60px; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 32px; margin: 0 0 10px; line-height: 1.3; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 32px; max-width: 780px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; transition: box-shadow .2s, transform .2s; }
+  .feature:hover { box-shadow: 0 10px 28px rgba(20,32,46,.08); transform: translateY(-2px); }
+  .feature i { display: block; width: 40px; height: 40px; border-radius: 11px; margin-bottom: 12px; }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .gallery figure, .phones figure { margin: 0; }
+  .gallery figure { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  .prints { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .phones figure { text-align: center; }
+  .phones img { width: 100%; border-radius: 22px; border: 6px solid #1b2430; display: block; }
+  .phones figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  a.zoom { display: block; cursor: zoom-in; position: relative; }
+  a.zoom::after { content: "⤢"; position: absolute; top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(15,27,43,.6); color: #fff;
+                  display: flex; align-items: center; justify-content: center; font-size: 17px; opacity: 0; transition: opacity .2s; }
+  a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; padding-inline-start: 60px; position: relative; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+                      background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .tabs button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  code { direction: ltr; unicode-bidi: isolate; background: #e8eaf6; padding: 1px 6px; border-radius: 6px; }
+
+  .dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .dl a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .dl a:hover { border-color: var(--blue); box-shadow: 0 10px 28px rgba(230,81,0,.12); }
+  .dl b { display: block; font-size: 17px; color: var(--blue); margin-bottom: 4px; }
+  .dl span { color: var(--muted); font-size: 15px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { margin: 0 0 14px; color: var(--muted); }
+
+  .qb { background: linear-gradient(135deg, #0d1442, var(--deep) 55%, var(--blue)); color: #fff; }
+  .qb .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+  .qb h2 { color: #fff; }
+  .qb .sub { color: #d4daf7; }
+  .qb ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qb li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+  .qb li small { display: block; font-weight: 400; color: #c5cdf2; font-size: 14px; margin-top: 2px; }
+  .qb .tag { display: inline-block; background: #F2B544; color: #1b2430; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .qb .wrap { grid-template-columns: 1fr; } .qb ul { grid-template-columns: 1fr; } }
+  footer { background: #0f1b2b; color: #b8c4d6; padding: 36px 0; font-size: 15px; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+
+  /* Image viewer */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,14,22,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 56px 64px 20px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 130px); border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; opacity: 0; transition: opacity .2s; }
+  .lb img.ready { opacity: 1; }
+  .lb .cap { color: #e6edf6; margin-top: 14px; font-size: 15px; text-align: center; }
+  .lb .count { color: #93a3b8; font-size: 13px; margin-inline-start: 10px; }
+  .lb button { position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; border-radius: 50%; width: 46px; height: 46px; font-size: 22px; line-height: 1; }
+  .lb button:hover { background: rgba(255,255,255,.25); }
+  .lb .x { top: 12px; inset-inline-end: 14px; }
+  .lb .prev, .lb .next { top: 50%; transform: translateY(-50%); }
+  .lb .prev { left: 12px; } .lb .next { right: 12px; }
+  .lb .open-full { position: absolute; top: 22px; inset-inline-start: 18px; color: #b8c4d6; font-size: 14px; }
+  body.locked { overflow: hidden; }
+
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } h1 { font-size: 34px; } .links { display: none; } .gallery { grid-template-columns: 1fr; }
+                              .lb { padding: 56px 8px 16px; } .lb .prev, .lb .next { top: auto; bottom: 14px; transform: none; } }
+</style>
+</head>
+<body>
+<nav class="bar">
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b data-t="brand">Quantum Cam Monitor</b>
+    <div class="links">
+      <a href="#features" data-t="nav_features">Features</a>
+      <a href="#screens" data-t="nav_screens">Screens</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#faq" data-t="nav_faq">FAQ</a>
+      <a href="#quantum-billing" data-t="nav_qb">Quantum Billing</a>
+    </div>
+    <button class="lang" id="lang" lang="ar">العربية</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill" data-t="pill">Free · Android · Arabic and English</span>
+      <h1 data-t="h1">Your IP cameras, watched by AI for what matters to you</h1>
+      <p class="lead" data-t="lead">Pick a purpose, such as a student studying, a kitchen's hygiene or a shop counter, add your cameras and choose an AI provider. Cheap checks run on your phone first, and the AI only sees a few pictures when something happened.</p>
+      <div class="btns">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.quantumbilling.cammonitor" data-t="btn_play">Get it on Google Play</a>
+      </div>
+      <ul class="facts">
+        <li data-t="fact1">20 ready purposes</li>
+        <li data-t="fact2">Use your own AI key</li>
+        <li data-t="fact3">Audio stays on the device</li>
+      </ul>
+    </div>
+    <div id="hero-shot" class="phones" style="max-width:300px;margin:0 auto"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-t="feat_h">A watchful assistant for home, school and business</h2>
+    <p class="sub" data-t="feat_sub">Pictures go only to the AI provider you choose, with your own key. Sound is transcribed on the device and never sent to any AI.</p>
+    <div class="features" id="features-list"></div>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2 data-t="phone_h">See it on the phone</h2>
+    <p class="sub" data-t="phone_sub">A demo home and shop in English or Arabic. Click a picture to enlarge it.</p>
+    <div class="tabs" data-for="mobile"><button data-l="en">English</button><button data-l="ar">العربية</button></div>
+    <div class="phones" id="mobile"></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2 data-t="start_h">Ready in five short steps</h2>
+    <ol class="steps">
+      <li data-t="start_1">Install from Google Play and pick a purpose from the 20 ready ones.</li>
+      <li data-t="start_2">Add your cameras: pick the brand, type the address and password, and test the connection.</li>
+      <li data-t="start_3">Choose an AI provider and paste your API key, or use a local server such as Ollama or LM Studio.</li>
+      <li data-t="start_4">Optionally set up email alerts and a daily report, then tap <b>Start</b>.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <h2 data-t="dl_h">Download</h2>
+    <p class="sub" data-t="dl_sub">Free to use. You pay your AI provider directly for what you use, or nothing with a local model.</p>
+    <div class="dl">
+      <a href="https://play.google.com/store/apps/details?id=com.quantumbilling.cammonitor"><b data-t="dl_play">Google Play</b><span data-t="dl_play_d">For Android phones and tablets. Updates come through the Play Store.</span></a>
+    </div>
+    <p class="note" data-t="dl_note">Running a business? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>, from the same team.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-t="faq_h">Questions and answers</h2>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<section id="quantum-billing" class="qb">
+  <div class="wrap">
+    <div>
+      <span class="tag" data-t="qb_tag">From the same team</span>
+      <h2 data-t="qb_h">Running a shop, a restaurant or a company? Try Quantum Billing</h2>
+      <p class="sub" data-t="qb_sub">Quantum Cam Monitor keeps an eye on the place. Quantum Billing runs the business: sales, branches, full accounting, users and reports, from the team behind this app.</p>
+      <div class="btns">
+        <a class="btn" data-href="qb" href="https://www.quantum-billing.com/en" data-t="qb_btn">Visit Quantum Billing</a>
+      </div>
+    </div>
+    <ul>
+      <li data-t="qb_1">Branches<small>Several shops in one system</small></li>
+      <li data-t="qb_2">Full accounting<small>Accounts, journals and financial statements</small></li>
+      <li data-t="qb_3">More users<small>Each employee with their own login and rights</small></li>
+      <li data-t="qb_4">More reports<small>For managers, accountants and owners</small></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span data-t="foot1">Quantum Cam Monitor, by Quantum Billing, LLC.</span><br><span data-t="foot2">Running a business? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.</span></div>
+    <div><a href="privacy.html" data-t="foot_privacy">Privacy policy</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <a class="open-full" id="lb-full" target="_blank" rel="noopener" data-t="lb_full">Open full size</a>
+  <button class="x" id="lb-x" aria-label="Close">✕</button>
+  <button class="prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <div class="cap"><span id="lb-cap"></span><span class="count" id="lb-count"></span></div>
+  <button class="next" id="lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+const T = {
+ "brand": [
+  "Quantum Cam Monitor",
+  "كوانتم لمراقبة الكاميرات"
+ ],
+ "nav_features": [
+  "Features",
+  "المزايا"
+ ],
+ "nav_screens": [
+  "Screens",
+  "الشاشات"
+ ],
+ "nav_download": [
+  "Download",
+  "التحميل"
+ ],
+ "nav_faq": [
+  "FAQ",
+  "أسئلة شائعة"
+ ],
+ "nav_qb": [
+  "Quantum Billing",
+  "كوانتم بيلنج"
+ ],
+ "pill": [
+  "Free · Android · Arabic and English",
+  "مجاني · أندرويد · عربي وإنجليزي"
+ ],
+ "h1": [
+  "Your IP cameras, watched by AI for what matters to you",
+  "كاميراتك تراقبها الذكاء الاصطناعي لما يهمك أنت"
+ ],
+ "lead": [
+  "Pick a purpose, such as a student studying, a kitchen's hygiene or a shop counter, add your cameras and choose an AI provider. Cheap checks run on your phone first, and the AI only sees a few pictures when something happened.",
+  "اختر الغرض، مثل متابعة مذاكرة طالب أو نظافة مطبخ أو كاونتر محل، وأضف كاميراتك واختر مزود الذكاء الاصطناعي. الفحص البسيط يعمل على جوالك أولاً، ولا يرى الذكاء الاصطناعي إلا صوراً قليلة عند حدوث شيء."
+ ],
+ "btn_play": [
+  "Get it on Google Play",
+  "حمّله من Google Play"
+ ],
+ "fact1": [
+  "20 ready purposes",
+  "20 غرضاً جاهزاً"
+ ],
+ "fact2": [
+  "Use your own AI key",
+  "بمفتاح الذكاء الاصطناعي الخاص بك"
+ ],
+ "fact3": [
+  "Audio stays on the device",
+  "الصوت يبقى على الجهاز"
+ ],
+ "feat_h": [
+  "A watchful assistant for home, school and business",
+  "مساعد يقظ للبيت والدراسة والعمل"
+ ],
+ "feat_sub": [
+  "Pictures go only to the AI provider you choose, with your own key. Sound is transcribed on the device and never sent to any AI.",
+  "تُرسل الصور فقط إلى مزود الذكاء الاصطناعي الذي تختاره وبمفتاحك. ويُحوَّل الصوت إلى نص على الجهاز ولا يُرسل إلى أي ذكاء اصطناعي."
+ ],
+ "phone_h": [
+  "See it on the phone",
+  "شاهده على الجوال"
+ ],
+ "phone_sub": [
+  "A demo home and shop in English or Arabic. Click a picture to enlarge it.",
+  "منزل ومحل تجريبيان بالعربية أو الإنجليزية. اضغط على أي صورة لتكبيرها."
+ ],
+ "start_h": [
+  "Ready in five short steps",
+  "جاهز في خمس خطوات قصيرة"
+ ],
+ "start_1": [
+  "Install from Google Play and pick a purpose from the 20 ready ones.",
+  "ثبّته من Google Play واختر غرضاً من العشرين الجاهزة."
+ ],
+ "start_2": [
+  "Add your cameras: pick the brand, type the address and password, and test the connection.",
+  "أضف كاميراتك: اختر النوع واكتب العنوان وكلمة المرور واختبر الاتصال."
+ ],
+ "start_3": [
+  "Choose an AI provider and paste your API key, or use a local server such as Ollama or LM Studio.",
+  "اختر مزود الذكاء الاصطناعي والصق مفتاحك، أو استخدم خادماً محلياً مثل Ollama أو LM Studio."
+ ],
+ "start_4": [
+  "Optionally set up email alerts and a daily report, then tap <b>Start</b>.",
+  "اضبط تنبيهات البريد والتقرير اليومي إن أردت، ثم اضغط <b>ابدأ</b>."
+ ],
+ "dl_h": [
+  "Download",
+  "التحميل"
+ ],
+ "dl_sub": [
+  "Free to use. You pay your AI provider directly for what you use, or nothing with a local model.",
+  "مجاني للاستخدام. تدفع لمزود الذكاء الاصطناعي مباشرة مقابل ما تستخدمه، أو لا شيء مع نموذج محلي."
+ ],
+ "dl_play": [
+  "Google Play",
+  "Google Play"
+ ],
+ "dl_play_d": [
+  "For Android phones and tablets. Updates come through the Play Store.",
+  "لجوالات وأجهزة أندرويد اللوحية. تصل التحديثات عبر المتجر."
+ ],
+ "dl_note": [
+  "Running a business? See <a href=\"https://www.quantum-billing.com/en\">Quantum Billing</a>, from the same team.",
+  "تدير نشاطاً تجارياً؟ اطّلع على <a href=\"https://www.quantum-billing.com/ar/\">كوانتم بيلنج</a> من نفس الفريق."
+ ],
+ "faq_h": [
+  "Questions and answers",
+  "أسئلة وأجوبة"
+ ],
+ "qb_tag": [
+  "From the same team",
+  "من نفس الفريق"
+ ],
+ "qb_h": [
+  "Running a shop, a restaurant or a company? Try Quantum Billing",
+  "تدير محلاً أو مطعماً أو شركة؟ جرّب كوانتم بيلنج"
+ ],
+ "qb_sub": [
+  "Quantum Cam Monitor keeps an eye on the place. Quantum Billing runs the business: sales, branches, full accounting, users and reports, from the team behind this app.",
+  "كوانتم لمراقبة الكاميرات يراقب المكان، وكوانتم بيلنج يدير العمل: المبيعات والفروع والمحاسبة الكاملة والمستخدمين والتقارير، من الفريق نفسه."
+ ],
+ "qb_btn": [
+  "Visit Quantum Billing",
+  "زر موقع كوانتم بيلنج"
+ ],
+ "qb_1": [
+  "Branches<small>Several shops in one system</small>",
+  "الفروع<small>عدة محلات في نظام واحد</small>"
+ ],
+ "qb_2": [
+  "Full accounting<small>Accounts, journals and financial statements</small>",
+  "محاسبة كاملة<small>حسابات وقيود وقوائم مالية</small>"
+ ],
+ "qb_3": [
+  "More users<small>Each employee with their own login and rights</small>",
+  "مستخدمون أكثر<small>لكل موظف دخوله وصلاحياته</small>"
+ ],
+ "qb_4": [
+  "More reports<small>For managers, accountants and owners</small>",
+  "تقارير أكثر<small>للمديرين والمحاسبين والملاك</small>"
+ ],
+ "foot1": [
+  "Quantum Cam Monitor, by Quantum Billing, LLC.",
+  "كوانتم لمراقبة الكاميرات، من Quantum Billing, LLC."
+ ],
+ "foot2": [
+  "Running a business? See <a href=\"https://www.quantum-billing.com/en\">Quantum Billing</a>.",
+  "تدير نشاطاً تجارياً؟ اطّلع على <a href=\"https://www.quantum-billing.com/ar/\">كوانتم بيلنج</a>."
+ ],
+ "foot_privacy": [
+  "Privacy policy",
+  "سياسة الخصوصية"
+ ],
+ "lb_full": [
+  "Open full size",
+  "فتح بالحجم الكامل"
+ ]
+};
+const FEATURES = [
+ [
+  "#283593",
+  "20 ready purposes",
+  "Student study, work area presence, kitchen hygiene, elderly care and falls, baby room, home security, shop counter, guard on duty, packages, parking, PPE, construction site, pets, pool safety, queues, exams, clinic reception, cleaning, smoke and water, rental units.",
+  "20 غرضاً جاهزاً",
+  "مذاكرة الطالب، والحضور في العمل، ونظافة المطبخ، ورعاية كبار السن والسقوط، وغرفة الطفل، وأمن المنزل، وكاونتر المحل، والحارس في موقعه، والطرود، والمواقف، ومعدات السلامة، ومواقع البناء، والحيوانات الأليفة، والمسبح، والطوابير، والاختبارات، واستقبال العيادة، والنظافة، والدخان والماء، والوحدات المؤجرة."
+ ],
+ [
+  "#00838F",
+  "Cheap checks first",
+  "Motion, a person and object detector, zones, rules and schedules run on the device. The AI is asked only when something happened, with a few chosen pictures.",
+  "الفحص البسيط أولاً",
+  "الحركة وكاشف الأشخاص والأشياء والمناطق والقواعد والجداول تعمل على الجهاز، ولا يُسأل الذكاء الاصطناعي إلا عند حدوث شيء وبصور قليلة مختارة."
+ ],
+ [
+  "#6A1B9A",
+  "Any AI provider",
+  "OpenAI, Claude, Gemini, DeepSeek, Grok, Qwen, Mistral, Groq, OpenRouter, Kimi, GLM and more, or a local Ollama or LM Studio server. Your API key stays in the system's secure storage.",
+  "أي مزود ذكاء اصطناعي",
+  "OpenAI وClaude وGemini وDeepSeek وGrok وQwen وMistral وGroq وOpenRouter وKimi وGLM وغيرها، أو خادم Ollama أو LM Studio محلي. يبقى مفتاحك في التخزين الآمن للنظام."
+ ],
+ [
+  "#2E7D32",
+  "Costs under control",
+  "You set how often the AI checks and how many pictures it sees. The app counts the calls and tokens of the day and estimates the cost.",
+  "تكلفة تحت السيطرة",
+  "أنت تحدد كم مرة يفحص الذكاء الاصطناعي وكم صورة يرى. ويعدّ التطبيق الطلبات والرموز في اليوم ويقدّر التكلفة."
+ ],
+ [
+  "#C62828",
+  "Alerts",
+  "Alerts in the app and as system notifications, with the pictures that triggered them, and alert emails if you want them.",
+  "التنبيهات",
+  "تنبيهات داخل التطبيق وإشعارات النظام مع الصور التي أطلقتها، ورسائل بريد بالتنبيه إن أردت."
+ ],
+ [
+  "#EF6C00",
+  "Daily report by email",
+  "A daily summary of each monitor by email through Gmail, Outlook, Yahoo, iCloud, Zoho or any SMTP server.",
+  "تقرير يومي بالبريد",
+  "ملخص يومي لكل مراقبة بالبريد عبر Gmail أو Outlook أو Yahoo أو iCloud أو Zoho أو أي خادم SMTP."
+ ],
+ [
+  "#455A64",
+  "Sound on the device",
+  "The cameras' sound is cut to speech and transcribed on the device in Arabic and English. Audio is never sent to an AI provider.",
+  "الصوت على الجهاز",
+  "يُقتطع الكلام من صوت الكاميرات ويُحوَّل إلى نص على الجهاز بالعربية والإنجليزية، ولا يُرسل الصوت أبداً إلى مزود ذكاء اصطناعي."
+ ],
+ [
+  "#1565C0",
+  "Many cameras",
+  "RTSP (H.264) and HTTP snapshot cameras from Hikvision, Dahua, Reolink, TP-Link Tapo, EZVIZ and others, several per monitor.",
+  "كاميرات متعددة",
+  "كاميرات RTSP (H.264) واللقطات عبر HTTP من Hikvision وDahua وReolink وTP-Link Tapo وEZVIZ وغيرها، وعدة كاميرات لكل مراقبة."
+ ]
+];
+const FAQ = [
+ [
+  "Is it free?",
+  "Yes, the app is free. The AI checks are paid to the provider you choose with your own key, at their prices; the app shows the day's usage. With a local model (Ollama, LM Studio) they cost nothing.",
+  "هل هو مجاني؟",
+  "نعم، التطبيق مجاني. فحوصات الذكاء الاصطناعي تُدفع للمزود الذي تختاره بمفتاحك وبأسعاره، ويعرض التطبيق استهلاك اليوم. ومع نموذج محلي (Ollama أو LM Studio) لا تكلف شيئاً."
+ ],
+ [
+  "Who sees my camera pictures?",
+  "Only you and the AI provider you chose. The app sends a few pictures to that provider when a check runs. We, the developer, never receive your pictures, sound or settings.",
+  "من يرى صور كاميراتي؟",
+  "أنت فقط ومزود الذكاء الاصطناعي الذي اخترته. يرسل التطبيق صوراً قليلة إلى هذا المزود عند الفحص، ولا تصلنا نحن المطوّر صورك ولا صوتك ولا إعداداتك أبداً."
+ ],
+ [
+  "Is the sound sent anywhere?",
+  "No. Speech is transcribed on the device. Only the text can appear in your reports and emails.",
+  "هل يُرسل الصوت إلى أي مكان؟",
+  "لا. يُحوَّل الكلام إلى نص على الجهاز، ويمكن أن يظهر النص فقط في تقاريرك ورسائلك."
+ ],
+ [
+  "Which cameras work?",
+  "IP cameras that give an RTSP stream with H.264 video, or an HTTP snapshot URL, on your network. The app has ready settings for common brands.",
+  "ما الكاميرات المدعومة؟",
+  "كاميرات IP التي تعطي بثاً RTSP بفيديو H.264 أو رابط لقطة عبر HTTP على شبكتك. ويحتوي التطبيق إعدادات جاهزة للأنواع الشائعة."
+ ],
+ [
+  "Does it keep watching when the app is closed?",
+  "On Android, monitoring runs as a foreground service with a visible notification. The app asks to be excluded from battery optimisation so it is not stopped.",
+  "هل يستمر في المراقبة عند إغلاق التطبيق؟",
+  "على أندرويد تعمل المراقبة كخدمة في المقدمة مع إشعار ظاهر، ويطلب التطبيق استثناءه من توفير البطارية حتى لا يتوقف."
+ ],
+ [
+  "May I monitor people?",
+  "Monitoring people needs their knowledge and, in many places, their consent. Only monitor places you have the right to monitor. Smoke, fire and water watch is a helper, not a certified alarm.",
+  "هل يجوز لي مراقبة الأشخاص؟",
+  "مراقبة الأشخاص تتطلب علمهم، وفي أماكن كثيرة موافقتهم. راقب فقط الأماكن التي يحق لك مراقبتها. ومراقبة الدخان والنار والماء أداة مساعدة وليست جهاز إنذار معتمداً."
+ ]
+];
+const MOBILE = { en: [], ar: [] };
+const SHOTS = [
+ [
+  "home",
+  "Home: monitors and recent activity",
+  "الرئيسية: المراقبات وآخر النشاط"
+ ],
+ [
+  "purposes",
+  "20 ready purposes",
+  "20 غرضاً جاهزاً"
+ ],
+ [
+  "monitor",
+  "A monitor and its rules",
+  "مراقبة وقواعدها"
+ ],
+ [
+  "providers",
+  "AI providers",
+  "مزودو الذكاء الاصطناعي"
+ ],
+ [
+  "cameras",
+  "Cameras",
+  "الكاميرات"
+ ],
+ [
+  "camera",
+  "Adding a camera",
+  "إضافة كاميرا"
+ ],
+ [
+  "models",
+  "On-device models",
+  "النماذج على الجهاز"
+ ],
+ [
+  "settings",
+  "Settings",
+  "الإعدادات"
+ ]
+];
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const shot = (dir, f, c) => el('figure', {},
+  el('a', { href: dir + f + '.png', className: 'zoom', title: c }, el('img', { src: 'screenshots/small/' + f + '.jpg', alt: c, loading: 'lazy' })),
+  el('figcaption', { dir: 'auto' }, c));
+
+let lang = 'en';
+function setTab(l) {
+  document.querySelectorAll('.tabs[data-for=mobile] button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.getElementById('mobile').replaceChildren(...SHOTS.filter(s => AVAIL.includes(l + '-' + s[0]))
+    .map(s => shot('screenshots/', l + '-' + s[0], s[l === 'ar' ? 2 : 1])));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.l); });
+
+function setLang(l, remember) {
+  lang = l; const ar = l === 'ar', i = ar ? 1 : 0;
+  document.documentElement.lang = l; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v[i]; });
+  document.querySelectorAll('[data-href=qb]').forEach(a => { a.href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en'; });
+  const btn = document.getElementById('lang');
+  btn.textContent = ar ? 'English' : 'العربية'; btn.lang = ar ? 'en' : 'ar';
+  document.title = ar ? 'كوانتم لمراقبة الكاميرات: مراقبة ذكية لكاميرات IP بالذكاء الاصطناعي' : 'Quantum Cam Monitor: AI monitoring for your IP cameras, in Arabic and English';
+  document.getElementById('features-list').replaceChildren(...FEATURES.map(f =>
+    el('div', { className: 'feature' }, el('i', { style: 'background:' + f[0] }), el('h3', { textContent: f[ar ? 3 : 1] }), el('p', { textContent: f[ar ? 4 : 2] }))));
+  document.getElementById('faq-list').replaceChildren(...FAQ.map(q =>
+    el('details', {}, el('summary', { textContent: q[ar ? 2 : 0] }), el('p', { textContent: q[ar ? 3 : 1] }))));
+  document.getElementById('hero-shot').replaceChildren(AVAIL.includes(l + '-home') ? shot('screenshots/', l + '-home', ar ? 'الرئيسية' : 'Home') : el('img', { src: 'icon.png', alt: '', className: 'hero-shot' }));
+  document.getElementById('screens').hidden = !AVAIL.some(a => a.startsWith(l + '-'));
+  setTab(l);
+  if (remember) { try { localStorage.setItem('qcam_lang', l); } catch (e) {} history.replaceState(null, '', '?lang=' + l + location.hash); }
+}
+document.getElementById('lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar', true));
+
+// Image viewer: any a.zoom opens here; arrows move within the same gallery.
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let items = [], at = 0, lastFocus = null;
+function render() {
+  const a = items[at]; lbImg.classList.remove('ready');
+  lbImg.src = a.href; lbImg.alt = a.title;
+  document.getElementById('lb-cap').textContent = a.title;
+  document.getElementById('lb-count').textContent = items.length > 1 ? `${at + 1} / ${items.length}` : '';
+  document.getElementById('lb-full').href = a.href;
+  const many = items.length > 1;
+  document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = !many;
+  // Load the neighbours early so the arrows feel instant.
+  if (many) [1, -1].forEach(d => { new Image().src = items[(at + d + items.length) % items.length].href; });
+}
+lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
+function openLb(a) {
+  const group = a.closest('.gallery, .phones') || a.parentElement;
+  items = [...group.querySelectorAll('a.zoom')]; at = items.indexOf(a);
+  lastFocus = document.activeElement; lb.classList.add('open'); document.body.classList.add('locked');
+  render(); document.getElementById('lb-x').focus();
+}
+function closeLb() { lb.classList.remove('open'); document.body.classList.remove('locked'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+const step = d => { at = (at + d + items.length) % items.length; render(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.zoom');
+  if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openLb(a); }
+});
+document.getElementById('lb-x').onclick = closeLb;
+// Left/right follow the screen in both languages: "next" is always the right arrow.
+document.getElementById('lb-prev').onclick = () => step(-1);
+document.getElementById('lb-next').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+let sx = null;
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+});
+
+
+const AVAIL = [];
+{
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('qcam_lang'); } catch (e) {}
+  const nav = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+  setLang(q === 'ar' || q === 'en' ? q : (saved || nav), false);
+}
+</script>
+</body>
+</html>
