@@ -537,9 +537,9 @@ const SHOTS = [
   "النماذج على الجهاز"
  ],
  [
-  "settings",
-  "Settings",
-  "الإعدادات"
+  "events",
+  "Every check and alert in one log",
+  "كل فحص وتنبيه في سجل واحد"
  ]
 ];
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -620,7 +620,7 @@ lb.addEventListener('touchend', e => {
 });
 
 
-const AVAIL = [];
+const AVAIL = ["ar-camera", "ar-cameras", "ar-events", "ar-home", "ar-models", "ar-monitor", "ar-providers", "ar-purposes", "en-camera", "en-cameras", "en-events", "en-home", "en-models", "en-monitor", "en-providers", "en-purposes"];
 {
   const q = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('qcam_lang'); } catch (e) {}
